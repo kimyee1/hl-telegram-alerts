@@ -80,8 +80,8 @@ async function checkAndAlert() {
       const lastAlert  = snooze.get(key) || 0;
       const hoursSince = (now - lastAlert) / 1000 / 60 / 60;
 
-      // Trigger if above threshold AND not alerted in last 4 hours
-      if (coin.annualPct >= THRESHOLD_APR && hoursSince >= 4) {
+      // Trigger if above threshold AND not alerted in last 6 hours
+      if (coin.annualPct >= THRESHOLD_APR && hoursSince >= 6) {
         console.log(`🚨 Alert: ${coin.name} at ${coin.annualPct.toFixed(1)}% APR`);
         const msg = buildMessage(coin);
         await bot.sendMessage(CHANNEL_ID, msg, { parse_mode: "Markdown" });
